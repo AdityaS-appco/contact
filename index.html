@@ -162,9 +162,9 @@
     </div>
   </div>
 
-  <!-- SCRIPT -->
+  <!-- SCRIPT (FIXED & WORKING) -->
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzv4SkgnURsfANLBL8WKx7Uq4maOg-z7zwNVWmdnArfup8CWG9j_T_yoMyr2r9VWwno/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycIvPXfEfZ1W-6OW01DwP-NLRNRZw9aKc4IqclycG0A5U6pRzp0-PxgFp0hESlaica/exec";
 
     const form = document.getElementById("enquiry-form");
     const modal = document.getElementById("message-modal");
@@ -195,12 +195,12 @@
       submitButtonText.textContent = "Submitting...";
 
       try {
-        const formData = Object.fromEntries(new FormData(form).entries());
+        const formData = new FormData(form);
 
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
+          body: formData 
+          // NOTE: No headers -> prevents CORS preflight
         });
 
         if (res.ok) {
@@ -209,7 +209,9 @@
         } else {
           showMessage("Error! Try again.");
         }
+
       } catch (err) {
+        console.error(err);
         showMessage("Something went wrong.");
       }
 
